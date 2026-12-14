@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agüero Aluminios · Propuesta de contenido</title>
+<meta name="claude:search" content="Presentación web animada de una propuesta de contenido para una empresa de carpintería de aluminio y vidrio: fachada de vidrio iluminada, comparador antes y después del perfil de Instagram, obras dibujadas, ideas de reels por pilar, proceso mensual, planes y arranque. Se recorre como diapositivas con flechas o scroll, en azul noche y celeste vidrio. Es un pitch deck en formato página.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#061630;--deep:#0b2550;--blue:#1f7fd6;--sky:#46b8ff;--glass:#9fdcff;--steel:#c7d2de;--white:#f4f8fc;--led:#fff3d6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--white);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;line-height:1.04;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(34px,5.4vw,72px)}
+section{position:relative;min-height:100vh;padding:clamp(64px,9vh,110px) clamp(16px,5vw,64px);overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.wrap{max-width:1240px;margin:0 auto;width:100%;position:relative;z-index:2}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:62ch;color:var(--steel)}
+.kick{display:block;width:fit-content;font-family:Archivo,sans-serif;font-stretch:110%;font-weight:600;font-size:15px;color:var(--sky);margin-bottom:16px;padding:6px 14px;border:1px solid rgba(70,184,255,.4);border-radius:999px;background:rgba(70,184,255,.08)}
+.hl{color:var(--sky)}
+.note{font-size:13px;color:var(--steel);opacity:.7;margin-top:14px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
+/* glass card */
+.gl{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(159,220,255,.25);border-radius:24px;backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18);position:relative;overflow:hidden}
+.gl::after{content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%);transform:translateX(-60%);transition:transform 1.2s;pointer-events:none}
+.gl:hover::after{transform:translateX(60%)}
+/* nav */
+#bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--glass));z-index:60;width:0}
+#dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:10px}
+#dots button{width:11px;height:11px;border-radius:50%;border:2px solid var(--glass);background:transparent;padding:0;cursor:pointer;opacity:.6;transition:.3s}
+#dots button.on{background:var(--glass);opacity:1;transform:scale(1.35)}
+#ctl{position:fixed;left:14px;bottom:14px;z-index:50;display:flex;gap:8px}
+#ctl button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(159,220,255,.3);background:rgba(6,22,48,.8);color:#fff;cursor:pointer;backdrop-filter:blur(8px)}
+#ctl button:hover{background:var(--blue)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--glass);outline-offset:3px}
+@media(max-width:700px){#dots{display:none}}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(70,184,255,.14),transparent 65%);transform:translate(-50%,-50%);left:-999px;top:-999px}
+
+/* HERO */
+#hero{background:radial-gradient(ellipse at 50% 120%,#123a78 0%,var(--night) 60%);text-align:center;align-items:center}
+.facade{position:absolute;inset:auto 0 0 0;height:72%;z-index:0;perspective:900px}
+.fgrid{position:absolute;left:50%;bottom:-6%;width:150%;height:100%;transform:translateX(-50%) rotateX(52deg);transform-origin:bottom;display:grid;grid-template-columns:repeat(16,1fr);gap:6px}
+.fgrid i{background:linear-gradient(160deg,rgba(159,220,255,.16),rgba(31,127,214,.05));border:1px solid rgba(159,220,255,.18);transition:background 1.2s}
+.fgrid i.on{background:linear-gradient(160deg,rgba(255,243,214,.55),rgba(159,220,255,.2));box-shadow:0 0 24px rgba(255,243,214,.35)}
+.sweep{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(159,220,255,.18) 45%,rgba(255,255,255,.28) 50%,transparent 62%);animation:sweep 7s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes sweep{0%{transform:translateX(-80%)}60%,100%{transform:translateX(80%)}}
+.logo{width:clamp(120px,14vw,170px);border-radius:50%;box-shadow:0 0 0 6px rgba(159,220,255,.18),0 0 80px rgba(70,184,255,.45);animation:rise 1.2s .2s cubic-bezier(.2,1.2,.3,1) both}
+@keyframes rise{from{opacity:0;transform:scale(.6) translateY(30px)}}
+#hero h1{font-size:clamp(36px,6.6vw,92px);margin:26px auto 14px;max-width:16ch}
+#hero h1 .w{display:inline-block;animation:wordin .9s cubic-bezier(.2,.9,.3,1) both}
+@keyframes wordin{from{opacity:0;transform:translateY(40px)}}
+#hero .for{font-size:clamp(17px,1.8vw,22px);color:var(--steel);opacity:0;animation:fade 1s 2.2s forwards}
+#hero .for b{color:#fff}
+@keyframes fade{to{opacity:1}}
+.hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:3;font-size:14px;color:var(--glass);opacity:.8;animation:nudge 1.6s infinite}
+@keyframes nudge{50%{transform:translate(-50%,8px)}}
+
+/* INTRO statement */
+#intro{background:var(--white);color:var(--night)}
+#intro h2{font-size:clamp(38px,6.4vw,92px);max-width:18ch}
+#intro h2 s{text-decoration:none;position:relative;color:#7b8798}
+#intro h2 s::after{content:"";position:absolute;left:-2%;right:-2%;top:52%;height:.12em;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .8s 1s}
+#intro .in s::after,#intro h2.in s::after{transform:scaleX(1)}
+.obras-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.obras-chips span{background:var(--night);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px}
+.obras-chips span.led{background:var(--blue)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.num{border-radius:24px;padding:22px;background:#e6eef7}
+.num b{font-family:Archivo,sans-serif;font-stretch:125%;font-size:clamp(40px,5vw,68px);line-height:1;display:block;color:var(--blue)}
+.num p{margin:6px 0 0;font-size:15px}
+@media(max-width:760px){.nums{grid-template-columns:minmax(0,1fr)}}
+
+/* BEFORE / AFTER */
+#ba{background:linear-gradient(180deg,var(--night),var(--deep))}
+.baw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+.cmp{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:9/16.5;border-radius:38px;background:#000;padding:9px;box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 0 1px rgba(159,220,255,.2)}
+.cmp .pane{position:absolute;inset:9px;border-radius:30px;overflow:hidden}
+.cmp .after{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .handle{position:absolute;top:9px;bottom:9px;left:var(--x,50%);width:3px;background:var(--glass);transform:translateX(-50%);z-index:5;pointer-events:none;box-shadow:0 0 20px var(--sky)}
+.cmp .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--glass);color:var(--night);display:grid;place-items:center;font-weight:800;font-size:20px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:6;margin:0}
+.lab{position:absolute;top:18px;z-index:4;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px}
+.ig{height:100%;padding:34px 14px 14px;font-size:12px;overflow:hidden}
+.before .ig{background:#f2f2f2;color:#222}
+.after .ig{background:#081a36;color:#fff}
+.igtop{display:flex;align-items:center;gap:12px}
+.igtop .av{width:62px;height:62px;border-radius:50%;flex:none;overflow:hidden;border:2px solid #ddd}
+.igtop .av img{width:100%;height:100%;object-fit:cover}
+.after .igtop .av{border-color:var(--sky);box-shadow:0 0 0 3px rgba(70,184,255,.3)}
+.igst{display:flex;gap:14px;text-align:center}
+.igst b{display:block;font-size:15px}
+.ign{font-weight:800;font-size:14px;margin-top:10px}
+.igb{margin-top:2px;line-height:1.4}
+.hls{display:flex;gap:10px;margin:12px 0}
+.hls span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px}
+.hls i{width:42px;height:42px;border-radius:50%;border:2px solid rgba(70,184,255,.6);background:radial-gradient(circle,rgba(70,184,255,.5),rgba(6,22,48,1) 70%)}
+.before .hls i{border-color:#ccc;background:#ddd}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:10px}
+.tiles div{aspect-ratio:9/14;position:relative;overflow:hidden;background:#cfcfcf}
+.tiles svg{width:100%;height:100%;display:block}
+.tiles .v{position:absolute;left:5px;bottom:4px;font-size:10px;font-weight:700;color:#fff;text-shadow:0 1px 3px #000}
+.tiles .t{position:absolute;left:5px;right:5px;top:6px;font-size:9.5px;font-weight:800;color:#fff;line-height:1.15;text-shadow:0 1px 4px #000}
+.before .tiles div{filter:saturate(.25) brightness(.9)}
+.btxt h3{font-size:clamp(26px,2.6vw,36px);margin-bottom:12px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:22px}
+.vs div{padding:18px;border-radius:20px}
+.vs .a{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.vs .b{background:rgba(70,184,255,.14);border:1px solid rgba(70,184,255,.4)}
+.vs h4{margin:0 0 8px;font-family:Archivo,sans-serif;font-stretch:110%;font-size:16px}
+.vs ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--steel)}
+@media(max-width:900px){.baw{grid-template-columns:minmax(0,1fr)}.cmp{max-width:340px}}
+
+/* WORKS */
+#obras{background:var(--deep)}
+.ogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px;perspective:1000px}
+.ob{min-height:280px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;transition:transform .25s;transform-style:preserve-3d}
+.ob .art{position:absolute;inset:0;z-index:0}
+.ob .art svg{width:100%;height:100%;display:block}
+.ob::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 30%,rgba(6,22,48,.92))}
+.ob h3,.ob p{position:relative;z-index:2}
+.ob h3{font-size:22px;margin-bottom:4px}
+.ob p{margin:0;font-size:14.5px;color:var(--steel)}
+.ob.star{grid-column:span 2}
+@media(max-width:860px){.ogrid{grid-template-columns:minmax(0,1fr)}.ob.star{grid-column:auto}}
+
+/* AUDIENCE */
+#aud{background:var(--night)}
+.audw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.orbit{position:relative;width:min(520px,88vw);aspect-ratio:1;margin:0 auto}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(159,220,255,.35);animation:spin 60s linear infinite}
+.ring.r2{inset:18%;animation-duration:40s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core{position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a9bff,#0b2550);display:grid;place-items:center;text-align:center;box-shadow:0 0 60px rgba(70,184,255,.5);font-family:Archivo,sans-serif;font-stretch:110%;font-weight:800;font-size:clamp(14px,1.6vw,19px);line-height:1.15;padding:8px}
+.sat{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 60s linear infinite}
+.sat span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:var(--white);color:var(--night);font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.sat span{animation:unspin 60s linear infinite}
+@keyframes unspin{from{rotate:0deg}to{rotate:-360deg}}
+.big-quote{font-family:Archivo,sans-serif;font-stretch:115%;font-weight:700;font-size:clamp(24px,2.6vw,34px);line-height:1.2;margin:0 0 18px}
+@media(max-width:900px){.audw{grid-template-columns:minmax(0,1fr)}}
+
+/* PILLARS */
+#pil{background:linear-gradient(180deg,var(--night),#0a2148)}
+.ptabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.ptab{font:700 15px Inter,sans-serif;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid rgba(159,220,255,.35);background:rgba(255,255,255,.04);color:#fff;cursor:pointer;transition:.3s}
+.ptab.on{background:var(--white);color:var(--night);border-color:var(--white);transform:translateY(-3px)}
+.pdesc{margin:18px 0 0;color:var(--steel);font-size:17px;min-height:2em}
+.ideas{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-top:30px;perspective:1200px}
+.idea{display:flex;flex-direction:column;align-items:center;animation:flip .8s cubic-bezier(.2,1.2,.4,1) both}
+.idea:nth-child(2){animation-delay:.12s}.idea:nth-child(3){animation-delay:.24s}
+@keyframes flip{from{opacity:0;transform:rotateY(70deg) translateY(50px)}}
+.phone{position:relative;width:232px;aspect-ratio:9/18.5;border-radius:34px;background:#000;padding:8px;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(159,220,255,.2);transition:transform .4s}
+.idea:nth-child(odd) .phone{transform:rotate(-2.5deg)}
+.idea:nth-child(even) .phone{transform:rotate(2.5deg) translateY(-10px)}
+.phone:hover{transform:translateY(-12px) scale(1.04)!important}
+.scr{position:relative;width:100%;height:100%;border-radius:27px;overflow:hidden;background:#0b2550}
+.scr>svg{position:absolute;inset:0;width:100%;height:100%;animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.15) translate(-3%,-2%)}}
+.scr::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 30%,transparent 55%,rgba(0,0,0,.78))}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:70px;height:18px;border-radius:12px;background:#000;z-index:3}
+.hook{position:absolute;left:12px;right:12px;top:20%;z-index:2;font-family:Archivo,sans-serif;font-stretch:100%;font-weight:900;font-size:20px;line-height:1.1;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.hook em{font-style:normal;background:var(--white);color:var(--night);padding:0 5px}
+.cap{position:absolute;left:12px;right:42px;bottom:14px;z-index:2;font-size:12px;line-height:1.35}
+.cap .u{display:flex;align-items:center;gap:6px;font-weight:700;margin-bottom:5px}
+.cap .u img{width:22px;height:22px;border-radius:50%}
+.side{position:absolute;right:9px;bottom:20px;z-index:2;display:flex;flex-direction:column;gap:13px}
+.side svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:2}
+.tagn{position:absolute;top:30px;right:12px;z-index:3;background:var(--sky);color:var(--night);font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px}
+.why{margin-top:36px;max-width:236px;text-align:center;font-size:14px;color:var(--steel)}
+@media(max-width:700px){.phone{width:200px}}
+
+/* RULES */
+#rules{background:var(--white);color:var(--night)}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.rc{border-radius:28px;padding:26px;background:#e6eef7;position:relative;overflow:hidden;min-height:300px;display:flex;flex-direction:column}
+.rc h3{font-size:26px;margin-bottom:10px}
+.rc p{margin:0;font-size:15.5px}
+.rc.no{background:var(--night);color:#fff}
+.rc.no p{color:var(--steel)}
+.rc.ally{background:var(--blue);color:#fff}
+.vis{flex:1;position:relative;min-height:120px;margin-bottom:16px}
+.no .vis .x{position:absolute;left:50%;top:50%;width:110px;height:110px;transform:translate(-50%,-50%);border-radius:50%;border:4px solid #ff6b6b;display:grid;place-items:center;font-size:56px;font-weight:900;color:#ff6b6b;transform-origin:center}
+.in .no .x,.no.in .x{animation:stampx .6s .4s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stampx{from{transform:translate(-50%,-50%) scale(2.4) rotate(-30deg);opacity:0}to{transform:translate(-50%,-50%) rotate(-10deg);opacity:1}}
+.acc{position:absolute;width:44px;height:44px;border-radius:50%;background:#b8c6d6;display:grid;place-items:center;font-weight:800;color:#fff;transition:all 1.4s cubic-bezier(.6,0,.2,1)}
+.merge .acc{opacity:0;transform:scale(.4)}
+.merge .acc.keep{opacity:1;transform:none;width:auto;height:auto;border-radius:999px;padding:10px 18px;background:var(--night);top:40%!important}
+.merge .acc.keep:first-child{left:8%!important}.merge .acc.keep:nth-child(2){left:54%!important;background:var(--blue)}
+.ally .vis{display:flex;align-items:center;justify-content:center;gap:0}
+.ally .vis span{width:100px;height:100px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:800;font-size:13px;line-height:1.15;padding:6px;transition:margin 1.2s .4s cubic-bezier(.2,1,.3,1)}
+.ally .vis span:first-child{background:#fff;color:var(--night);margin-right:60px}
+.ally .vis span:last-child{background:var(--night);color:#fff;margin-left:60px}
+.ally.in .vis span:first-child{margin-right:-14px}.ally.in .vis span:last-child{margin-left:-14px}
+@media(max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* PROCESS */
+#how{background:var(--deep)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.st{padding:20px;transition:background .5s,transform .5s}
+.st.lit{background:linear-gradient(145deg,rgba(70,184,255,.45),rgba(31,127,214,.2));transform:translateY(-6px)}
+.st .n{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:40px;line-height:1;color:var(--glass);opacity:.9}
+.st h3{font-size:19px;margin:8px 0 6px}
+.st p{margin:0;font-size:14.5px;color:var(--steel)}
+.dir{margin-top:26px;font-size:17px;color:var(--steel)}
+.dir b{color:#fff}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* PLANS */
+#plans{background:var(--white);color:var(--night)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px;align-items:stretch}
+.pl{background:#e6eef7;border-radius:30px;padding:28px 24px;display:flex;flex-direction:column;position:relative;transition:transform .4s}
+.pl:hover{transform:translateY(-8px)}
+.pl.rec{background:var(--night);color:#fff;transform:scale(1.04);box-shadow:0 30px 70px rgba(6,22,48,.35)}
+.pl.rec:hover{transform:scale(1.06)}
+.rib{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--sky);color:var(--night);font-weight:800;font-size:14px;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.pl h3{font-size:30px}
+.price{font-family:Archivo,sans-serif;font-stretch:115%;font-weight:900;font-size:clamp(34px,3.6vw,48px);color:var(--blue);margin:8px 0 0}
+.pl.rec .price{color:var(--sky)}
+.per{font-size:13px;opacity:.7;margin-bottom:16px}
+.pl ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+.pl li{display:flex;gap:10px;align-items:flex-start}
+.pl li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.pl li.off{opacity:.38}
+.pl li.off::before{background:#9aa7b6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10h8' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.pl li b{font-weight:800}
+.fine{margin-top:22px;font-size:14px;opacity:.8;max-width:80ch}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.pl.rec{transform:none}}
+
+/* START */
+#start{background:radial-gradient(ellipse at 50% 0%,#123a78,var(--night) 65%);text-align:center}
+#start .kick{margin-inline:auto}
+#start h2{font-size:clamp(36px,5.6vw,76px)}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:44px 0 30px;text-align:left;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:linear-gradient(90deg,var(--blue),var(--glass));transform:scaleX(0);transform-origin:left;transition:transform 1.6s .3s}
+.tl.in::before{transform:scaleX(1)}
+.tw .dot{width:18px;height:18px;border-radius:50%;background:var(--glass);margin:18px 0 16px;box-shadow:0 0 18px var(--sky)}
+.tw b{display:block;font-family:Archivo,sans-serif;font-stretch:110%;font-size:18px;margin-bottom:4px}
+.tw p{margin:0;color:var(--steel);font-size:15px}
+.conds{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0 36px}
+.conds span{border:1px solid rgba(159,220,255,.35);border-radius:999px;padding:8px 16px;font-size:14.5px;color:var(--steel)}
+.next{font:800 clamp(17px,1.8vw,22px) Inter,sans-serif;background:var(--white);color:var(--night);border:0;padding:18px 34px;border-radius:999px;cursor:pointer;box-shadow:0 0 0 0 rgba(159,220,255,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 22px rgba(159,220,255,0)}}
+.foot{margin-top:42px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--steel);font-size:14px}
+.foot img{width:70px;border-radius:50%}
+@media(max-width:800px){.tl{grid-template-columns:minmax(0,1fr)}.tl::before{display:none}}
+.shard{position:fixed;z-index:70;pointer-events:none;width:26px;height:40px;background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(159,220,255,.5));border:1px solid #fff;clip-path:polygon(50% 0,100% 30%,80% 100%,0 75%)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#hero h1 .w,#hero .for,.logo{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="glow"></div>
+<nav id="dots" aria-label="Diapositivas"></nav>
+<div id="ctl"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button><button id="fs">Pantalla completa</button></div>
+
+<section id="hero" data-name="Inicio">
+  <div class="facade"><div class="fgrid" id="fgrid"></div><div class="sweep"></div></div>
+  <div class="wrap">
+    <img class="logo" src="img/logo.jpg" alt="Agüero SG, soluciones de aberturas" style="margin:0 auto">
+    <h1 id="ht" aria-label="Detrás de las obras más importantes de San Juan">Detrás de las obras más importantes de San Juan</h1>
+    <p class="for">Propuesta de contenido para <b>Germán Agüero</b> · Agüero Aluminios · diciembre 2026</p>
+  </div>
+  <div class="hint">bajá o usá las flechas ↓</div>
+</section>
+
+<section id="intro" data-name="Lo que entendimos">
+  <div class="wrap">
+    <span class="kick rv" style="color:var(--blue);border-color:rgba(31,127,214,.4)">Lo que entendimos</span>
+    <h2 class="rv d1">Tu empresa juega en las grandes ligas. Tus redes todavía muestran un <s>taller</s>.</h2>
+    <p class="lead rv d2" style="color:#33465e;margin-top:22px">Hacés obras que hoy están en boca de todo San Juan y casi nadie sabe que las hiciste vos. El objetivo es que la imagen esté a la altura del trabajo.</p>
+    <div class="obras-chips rv d3">
+      <span>Espacio de eventos de la Ruta 20</span><span>Panísimo Libertador</span><span>Uno de los hoteles más grandes de San Juan</span><span>Las Lajas</span><span>Valdivieso Group</span><span class="led">Espejos LED Presagio</span>
+    </div>
+    <div class="nums">
+      <div class="num rv d1"><b data-count="30">0</b><p>departamentos para Valdivieso Group</p></div>
+      <div class="num rv d2"><b>1°</b><p>y único en San Juan con fabricación propia de espejos LED, con Presagio</p></div>
+      <div class="num rv d3"><b data-count="4">0</b><p>personas hoy, con una estructura que da para mucho más</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ba" data-name="Hoy y mañana">
+  <div class="wrap baw">
+    <div class="rv">
+      <div class="cmp" id="cmp">
+        <div class="pane before"><span class="lab" style="left:14px;background:#ddd;color:#333">Hoy</span><div class="ig" id="igBefore"></div></div>
+        <div class="pane after"><span class="lab" style="right:14px;background:var(--sky);color:var(--night)">Lo que viene</span><div class="ig" id="igAfter"></div></div>
+        <div class="handle"></div>
+        <input type="range" min="0" max="100" value="50" id="slider" aria-label="Comparar el perfil de hoy con el que viene">
+      </div>
+    </div>
+    <div class="btxt">
+      <span class="kick rv">Deslizá el celular</span>
+      <h2 class="rv d1">De taller a <span class="hl">empresa</span></h2>
+      <p class="lead rv d2">Hoy tu perfil tiene 358 seguidores, sigue a 660 cuentas, y tus últimos 12 reels tuvieron entre 61 y 197 vistas. Hay varias cuentas abiertas, videos caseros y una colaboración con una influencer que no le habla a tu cliente.</p>
+      <div class="vs rv d3">
+        <div class="a"><h4>Hoy</h4><ul><li>Casas modulares, Zonda y Blindex mezclados</li><li>Las obras grandes casi no aparecen</li><li>Nadie sabe quién está detrás</li></ul></div>
+        <div class="b"><h4>Lo que viene</h4><ul><li>Una cuenta de empresa y una personal</li><li>Las obras insignia al frente</li><li>Vos como la cara de la empresa</li></ul></div>
+      </div>
+      <p class="note rv">Datos públicos de @agueroaluminios al 14/12/2026. El perfil de la derecha es una maqueta de cómo se vería.</p>
+    </div>
+  </div>
+</section>
+
+<section id="obras" data-name="Las obras">
+  <div class="wrap">
+    <span class="kick rv">Dónde está hoy la empresa</span>
+    <h2 class="rv d1">Las obras ya hablan.<br><span class="hl">Falta que se escuchen.</span></h2>
+    <div class="ogrid" id="ogrid"></div>
+    <p class="note">Ilustraciones de referencia. En los reels van las obras reales, grabadas en el lugar.</p>
+  </div>
+</section>
+
+<section id="aud" data-name="A quién le hablamos">
+  <div class="wrap audw">
+    <div>
+      <span class="kick rv">La estrategia</span>
+      <p class="big-quote rv d1">Detrás de las obras más importantes de San Juan hay una empresa sanjuanina que las hace posibles, <span class="hl">y vos sos su cara.</span></p>
+      <p class="lead rv d2">No le hablamos al público en general. Le hablamos a quien decide una obra. En este rubro la confianza se gana mostrando obras reales y a la persona que responde por ellas: un cliente grande no contrata un video lindo, contrata a alguien que ya demostró que puede.</p>
+    </div>
+    <div class="orbit rv d2" id="orbit"><div class="ring"></div><div class="ring r2"></div><div class="core">Germán<br>Agüero</div></div>
+  </div>
+</section>
+
+<section id="pil" data-name="Pilares e ideas">
+  <div class="wrap">
+    <span class="kick rv">Cinco pilares de contenido</span>
+    <h2 class="rv d1">Lo que vas a publicar</h2>
+    <div class="ptabs rv d2" id="ptabs" role="tablist"></div>
+    <p class="pdesc" id="pdesc"></p>
+    <div class="ideas" id="ideas" aria-live="polite"></div>
+    <p class="note" style="text-align:center">Ideas de reels de ejemplo. Se ajustan en cada reunión estratégica según cómo avancen las obras.</p>
+  </div>
+</section>
+
+<section id="rules" data-name="Reglas de juego">
+  <div class="wrap">
+    <span class="kick rv" style="color:var(--blue);border-color:rgba(31,127,214,.4)">Reglas de juego</span>
+    <h2 class="rv d1">Cada pieza suma a la imagen de empresa</h2>
+    <div class="rgrid">
+      <div class="rc no rv d1"><div class="vis"><div class="x">✕</div></div><h3>Lo que no vamos a hacer</h3><p>Colaboraciones con influencers que no le hablan a tu cliente, ni contenido genérico.</p></div>
+      <div class="rc rv d2" id="house"><div class="vis" id="accs"></div><h3>Ordenar la casa</h3><p>Unificamos tus cuentas en una de empresa y una personal, con una imagen y una biografía claras.</p></div>
+      <div class="rc ally rv d3"><div class="vis"><span>Agüero Aluminios</span><span>Gachi Desarrolla</span></div><h3>Alianza con Gachi Desarrolla</h3><p>Contenido en conjunto en las obras que comparten: su comunidad ve tu trabajo y ganás visibilidad ante quienes construyen y reforman en San Juan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" data-name="Cómo trabajamos">
+  <div class="wrap">
+    <span class="kick rv">Cómo trabajamos</span>
+    <h2 class="rv d1">Vos te ocupás de tus obras.<br><span class="hl">Nosotros del marketing.</span></h2>
+    <div class="steps" id="steps"></div>
+    <p class="dir rv">La dirección creativa está a nuestro cargo: <b>estrategia, guiones y dirección de cada grabación</b>.</p>
+  </div>
+</section>
+
+<section id="plans" data-name="Planes">
+  <div class="wrap">
+    <span class="kick rv" style="color:var(--blue);border-color:rgba(31,127,214,.4)">Planes</span>
+    <h2 class="rv d1">Tres formas de crecer</h2>
+    <p class="lead rv d2" style="color:#33465e;margin-top:14px">Te recomendamos Crecimiento: con las obras que tenés en marcha, da para mostrar cada proceso completo.</p>
+    <div class="plans" id="plansg"></div>
+    <p class="fine rv">Todas incluyen estrategia, guiones, grabación presencial, edición y tu aprobación antes de publicar. Precios en pesos argentinos, por mes.</p>
+  </div>
+</section>
+
+<section id="start" data-name="Arranque">
+  <div class="wrap">
+    <span class="kick rv">Arranque</span>
+    <h2 class="rv d1">Arrancamos con las obras<br>que ya están en marcha</h2>
+    <p class="lead rv d2" style="margin:16px auto 0">Para no perder ni un proceso.</p>
+    <div class="tl rv" id="tl">
+      <div class="tw"><div class="dot"></div><b>Semana 1</b><p>Auditoría de tus cuentas, unificación e imagen de perfil, y primera reunión estratégica.</p></div>
+      <div class="tw"><div class="dot"></div><b>Semanas 1 y 2</b><p>Primeras grabaciones: el edificio de la empresa minera desde el arranque, y las obras insignia ya terminadas.</p></div>
+      <div class="tw"><div class="dot"></div><b>Semana 3</b><p>Salen los primeros reels.</p></div>
+      <div class="tw"><div class="dot"></div><b>Fin del mes 1</b><p>Primer reporte de resultados y ajuste de la estrategia.</p></div>
+    </div>
+    <div class="conds rv">
+      <span>Pago mensual por adelantado</span><span>Mínimo de tres meses</span><span>Podés cambiar de plan de un mes a otro</span><span>Grabaciones según el avance de cada obra</span><span>Válida hasta el 31/12/2026</span>
+    </div>
+    <button class="next rv" id="party">Próximo paso: elegís el plan y agendamos</button>
+    <div class="foot"><img src="img/logo.jpg" alt="Agüero SG"><span>Propuesta de contenido · diciembre 2026</span></div>
+  </div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let uid=0;
+/* drawn scenes, viewBox 200x300 */
+const S={
+ facade:()=>{const g='g'+(uid++);let w='';for(let r=0;r<9;r++)for(let c=0;c<5;c++){w+=`<rect x="${32+c*28}" y="${70+r*22}" width="24" height="18" fill="${(r*7+c*3)%5===0?'#fff3d6':'url(#'+g+')'}" opacity="${(r*7+c*3)%5===0?.85:.9}"/>`}
+  return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fdcff" stop-opacity=".55"/><stop offset="1" stop-color="#1f7fd6" stop-opacity=".25"/></linearGradient></defs><rect width="200" height="300" fill="#071c3d"/><circle cx="160" cy="50" r="60" fill="#1f7fd6" opacity=".25"/><rect x="26" y="62" width="148" height="238" fill="#0d2c5c" stroke="#9fdcff" stroke-opacity=".5"/>${w}<path d="M0 50 L200 -10 L200 30 L0 110Z" fill="#fff" opacity=".07"/>`},
+ pavilion:()=>`<rect width="200" height="300" fill="#081a36"/><circle cx="100" cy="120" r="90" fill="#46b8ff" opacity=".12"/><path d="M10 170 L100 120 L190 170Z" fill="#c7d2de" opacity=".9"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${18+i*24}" y="172" width="22" height="70" fill="#9fdcff" opacity="${.35+(i%3)*.15}"/>`).join('')}${[0,1,2,3,4,5,6].map(i=>`<circle cx="${29+i*24}" cy="190" r="3" fill="#fff3d6"/>`).join('')}<rect x="10" y="242" width="180" height="6" fill="#c7d2de"/><rect x="0" y="248" width="200" height="52" fill="#04101f"/>`,
+ store:()=>`<rect width="200" height="300" fill="#0b2550"/><rect x="20" y="70" width="160" height="170" fill="#0e3470" stroke="#c7d2de" stroke-width="3"/><path d="M14 70 L186 70 L176 100 L24 100Z" fill="#46b8ff"/><rect x="30" y="110" width="66" height="120" fill="#9fdcff" opacity=".45"/><rect x="104" y="110" width="66" height="120" fill="#9fdcff" opacity=".3"/><path d="M30 110 L70 110 L30 160Z" fill="#fff" opacity=".35"/><rect x="40" y="180" width="46" height="8" rx="4" fill="#fff3d6"/><rect x="114" y="160" width="46" height="30" rx="6" fill="#fff3d6" opacity=".8"/><rect x="0" y="240" width="200" height="60" fill="#061630"/>`,
+ mirror:()=>{const g='m'+(uid++);return `<defs><radialGradient id="${g}"><stop offset=".7" stop-color="#fff3d6" stop-opacity="0"/><stop offset=".86" stop-color="#fff3d6" stop-opacity=".95"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient></defs><rect width="200" height="300" fill="#0a1a33"/><ellipse cx="100" cy="140" rx="86" ry="110" fill="url(#${g})"><animate attributeName="opacity" values=".6;1;.6" dur="3s" repeatCount="indefinite"/></ellipse><ellipse cx="100" cy="140" rx="68" ry="90" fill="#1b3f73"/><ellipse cx="100" cy="140" rx="68" ry="90" fill="none" stroke="#fff3d6" stroke-width="3"/><path d="M60 90 L110 70 L70 170Z" fill="#fff" opacity=".12"/><rect x="40" y="250" width="120" height="8" rx="4" fill="#c7d2de" opacity=".6"/>`},
+ doors:()=>`<rect width="200" height="300" fill="#13294b"/><rect x="0" y="40" width="200" height="40" fill="#0b1c38"/><rect x="34" y="80" width="132" height="190" fill="#c7d2de"/><rect x="42" y="88" width="56" height="176" fill="#9fdcff" opacity=".55"/><rect x="102" y="88" width="56" height="176" fill="#9fdcff" opacity=".4"/><rect x="92" y="150" width="4" height="40" rx="2" fill="#061630"/><rect x="104" y="150" width="4" height="40" rx="2" fill="#061630"/><path d="M42 88 L80 88 L42 160Z" fill="#fff" opacity=".35"/><rect x="0" y="270" width="200" height="30" fill="#061630"/>`,
+ tower:()=>{let w='';for(let r=0;r<10;r++)for(let c=0;c<4;c++)w+=`<rect x="${58+c*22}" y="${40+r*24}" width="16" height="16" fill="${(r+c*2)%3===0?'#fff3d6':'#9fdcff'}" opacity="${(r+c*2)%3===0?.9:.45}"/>`;return `<rect width="200" height="300" fill="#071c3d"/><rect x="50" y="30" width="100" height="270" fill="#0f3266" stroke="#9fdcff" stroke-opacity=".4"/>${w}<rect x="10" y="150" width="34" height="150" fill="#0b2550"/><rect x="156" y="120" width="40" height="180" fill="#0b2550"/>`},
+ crane:()=>`<rect width="200" height="300" fill="#0b2a55"/><circle cx="40" cy="60" r="24" fill="#fff3d6" opacity=".25"/><path d="M150 0 L150 300" stroke="#c7d2de" stroke-width="5"/><path d="M60 22 L200 22" stroke="#c7d2de" stroke-width="5"/><path d="M90 22 L90 110" stroke="#fff" stroke-width="1.5"/><rect x="58" y="110" width="64" height="96" fill="#9fdcff" opacity=".55" stroke="#fff" stroke-width="2"><animateTransform attributeName="transform" type="translate" values="0 0;0 8;0 0" dur="3s" repeatCount="indefinite"/></rect><path d="M30 110 L30 290" stroke="#46b8ff" stroke-dasharray="4 4"/><text x="16" y="205" fill="#fff" font-size="14" font-family="Archivo" font-weight="800" transform="rotate(-90 16 205)">10 m</text><rect x="0" y="290" width="200" height="10" fill="#061630"/>`,
+ person:()=>`<rect width="200" height="300" fill="#0b2550"/><g stroke="#46b8ff" stroke-opacity=".3">${[0,1,2,3,4,5,6,7].map(i=>`<path d="M0 ${i*40} H200 M${i*30} 0 V300"/>`).join('')}</g><circle cx="100" cy="118" r="34" fill="#c7d2de"/><path d="M62 106 Q100 64 138 106 L138 112 L62 112Z" fill="#fff"/><path d="M40 300 Q42 180 100 172 Q158 180 160 300Z" fill="#1f7fd6"/><path d="M100 172 L92 300 M100 172 L108 300" stroke="#9fdcff" stroke-width="2"/>`,
+ team:()=>`<rect width="200" height="300" fill="#0a2148"/><rect x="0" y="210" width="200" height="90" fill="#061630"/>${[[50,150,.85],[100,140,1],[150,150,.85]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cy="-30" r="20" fill="#c7d2de"/><path d="M-22 -44 Q0 -66 22 -44Z" fill="#fff"/><path d="M-34 70 Q-32 -6 0 -8 Q32 -6 34 70Z" fill="#1f7fd6"/></g>`).join('')}<rect x="20" y="40" width="160" height="50" fill="#9fdcff" opacity=".18"/><path d="M20 40 h160" stroke="#c7d2de" stroke-width="3"/>`,
+ tools:()=>`<rect width="200" height="300" fill="#102a52"/>${[0,1,2,3,4].map(i=>`<rect x="${20+i*34}" y="${60+i*6}" width="14" height="${180-i*10}" fill="#c7d2de" opacity="${.5+i*.1}"/>`).join('')}<rect x="10" y="230" width="180" height="16" fill="#46b8ff"/><circle cx="150" cy="80" r="22" fill="none" stroke="#fff3d6" stroke-width="4"/><path d="M150 58 V102 M128 80 H172" stroke="#fff3d6" stroke-width="2"/><rect x="0" y="246" width="200" height="54" fill="#061630"/>`
+};
+const svg=k=>`<svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${S[k]()}</svg>`;
+
+/* hero title words */
+const ht=document.getElementById('ht');
+ht.innerHTML=ht.textContent.split(' ').map((w,i)=>`<span class="w" aria-hidden="true" style="animation-delay:${.7+i*.11}s">${w}</span>`).join(' ');
+/* facade */
+const fg=document.getElementById('fgrid');fg.innerHTML='<i></i>'.repeat(16*9);
+const panes=[...fg.children];
+setInterval(()=>{for(let k=0;k<3;k++)panes[Math.random()*panes.length|0].classList.toggle('on')},420);
+panes.forEach((p,i)=>{if(Math.random()<.12)p.classList.add('on')});
+addEventListener('pointermove',e=>{const g=document.getElementById('glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+
+/* before / after IG */
+const reelsToday=[[62,'Casas modulares'],[61,'Cotización de tu casa'],[95,''],[76,''],[81,''],[88,''],[116,'Blindex en acción'],[197,'Gracias @gachidesarrolla'],[90,'Steel frame']];
+const pick=['store','tools','tower','doors','crane','team','pavilion','tower','facade'];
+document.getElementById('igBefore').innerHTML=`<div class="igtop"><div class="av"><img src="img/logo.jpg" alt=""></div><div class="igst"><div><b>74</b>posts</div><div><b>358</b>seguidores</div><div><b>660</b>seguidos</div></div></div><div class="ign">SG.Aguero</div><div class="igb">Carpintería de aluminio &amp; vidrios<br>Diseños que transforman espacios</div><div class="hls"><span><i></i></span><span><i></i></span><span><i></i></span></div><div class="tiles">${reelsToday.map(([v,t],i)=>`<div>${svg(pick[i])}${t?`<span class="t">${esc(t)}</span>`:''}<span class="v">▶ ${v}</span></div>`).join('')}</div>`;
+const future=[['facade','Ruta 20: así se vidrió'],['mirror','Un espejo LED desde cero'],['person','3 errores que encarecen una obra'],['crane','Vidrio a 10 metros'],['tower','30 departamentos'],['doors','Las Lajas'],['store','Panísimo, antes y después'],['team','El equipo en obra'],['pavilion','Obra con Gachi Desarrolla']];
+document.getElementById('igAfter').innerHTML=`<div class="igtop"><div class="av"><img src="img/logo.jpg" alt=""></div><div class="igst"><div><b>·</b>posts</div><div><b>·</b>seguidores</div><div><b>·</b>seguidos</div></div></div><div class="ign">Agüero Aluminios</div><div class="igb">Aberturas de aluminio y vidrio para obras de primer nivel en San Juan · Fabricación propia de espejos LED · Germán Agüero, al frente</div><div class="hls"><span><i></i>Obras</span><span><i></i>Espejos LED</span><span><i></i>Proceso</span><span><i></i>Equipo</span></div><div class="tiles">${future.map(([k,t])=>`<div>${svg(k)}<span class="t">${esc(t)}</span></div>`).join('')}</div>`;
+const cmp=document.getElementById('cmp'),sl=document.getElementById('slider');
+const setX=v=>cmp.style.setProperty('--x',v+'%');
+sl.addEventListener('input',()=>{setX(sl.value);cmp.dataset.touched=1});
+let t0=null;const demo=now=>{if(cmp.dataset.touched)return;if(t0===null)t0=now;const v=50+38*Math.sin((now-t0)/1400);setX(v);sl.value=v;requestAnimationFrame(demo)};
+
+/* works */
+const obras=[['pavilion','Espacio de eventos de la Ruta 20','El vidriado completo de un espacio que hoy conoce todo San Juan.',1],['store','Panísimo Libertador','El local de Panísimo en Libertador.'],['mirror','Espejos para un gran hotel','Los espejos de uno de los hoteles más grandes de San Juan.'],['tower','Valdivieso Group','30 departamentos con aberturas de Agüero.',1],['doors','Las Lajas','Las puertas de Las Lajas.'],['mirror','Espejos LED con Presagio','Fabricación propia, algo que nadie más hace en San Juan.',1]];
+const og=document.getElementById('ogrid');
+og.innerHTML=obras.map(([k,h,p,st],i)=>`<div class="ob gl rv d${i%3+1} ${st?'star':''}"><div class="art">${svg(k)}</div><h3>${h}</h3><p>${p}</p></div>`).join('');
+og.querySelectorAll('.ob').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*10}deg) rotateX(${-y*10}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+
+/* audience orbit */
+const aud=['Arquitectos','Constructoras','Desarrolladores','Centros comerciales','Hoteles','Minería'];
+document.getElementById('orbit').insertAdjacentHTML('beforeend',`<div class="sat">${aud.map((a,i)=>{const ang=i/aud.length*Math.PI*2,r=46;return `<span style="left:${Math.cos(ang)*r}vmin;top:${Math.sin(ang)*r}vmin">${a}</span>`}).join('')}</div>`);
+const fitOrbit=()=>{const o=document.getElementById('orbit'),R=o.clientWidth*.44;o.querySelectorAll('.sat span').forEach((s,i)=>{const ang=i/aud.length*Math.PI*2;s.style.left=Math.cos(ang)*R+'px';s.style.top=Math.sin(ang)*R+'px'})};
+const roO=new ResizeObserver(fitOrbit);roO.observe(document.getElementById('orbit'));
+
+/* pillars */
+const pills=[
+ {n:'Obras insignia',d:'Los proyectos que ya hablan por sí solos, contados por vos en el lugar.',i:[['pavilion','Esta obra la ve <em>todo San Juan</em>. La hicimos nosotros','Ruta 20 contada por vos, parado en el lugar.'],['tower','<em>30 departamentos</em> para Valdivieso Group','Escala: lo que un desarrollador quiere ver.'],['doors','Las puertas de <em>Las Lajas</em>','Una obra conocida abre la conversación.']]},
+ {n:'El proceso',d:'Lo que hay detrás de cada colocación: antes, durante y después.',i:[['crane','Cómo se coloca un vidrio a <em>10 metros</em> de altura','El contenido que nadie más del rubro muestra.'],['store','Panísimo: <em>antes, durante y después</em>','Transformación completa en 30 segundos.'],['facade','La <em>ingeniería</em> de una obra','Lo técnico, explicado para quien decide.']]},
+ {n:'Hecho en San Juan',d:'Fabricación propia y a medida.',i:[['mirror','Un espejo LED <em>desde cero</em>','Presagio: lo que nadie más hace en San Juan.'],['tools','Lo que pasa <em>dentro del taller</em>','La fabricación propia como diferencial.'],['doors','Carpintería diseñada <em>para un solo cliente</em>','A medida, no de catálogo.']]},
+ {n:'Germán, el especialista',d:'Tu mirada como dueño y experto.',i:[['person','<em>3 errores</em> que encarecen una obra','Autoridad: el que sabe, avisa.'],['facade','¿Qué vidrio conviene <em>en cada caso</em>?','Respuesta útil para arquitectos y constructoras.'],['person','Cómo pasé de <em>taller a empresa</em>','Tu historia, la que genera confianza.']]},
+ {n:'El equipo',d:'Las personas detrás del trabajo.',i:[['tools','El taller <em>por dentro</em>','Muestra estructura y capacidad.'],['team','Un día con el equipo <em>en obra</em>','Las personas que responden por cada colocación.'],['pavilion','Obra en conjunto con <em>Gachi Desarrolla</em>','Alianzas con otras empresas.']]}
+];
+const icons=`<div class="side"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><svg viewBox="0 0 24 24"><path d="M22 3L11 14M22 3l-7 19-4-8-8-4z"/></svg></div>`;
+const pt=document.getElementById('ptabs'),ideas=document.getElementById('ideas'),pd=document.getElementById('pdesc');
+pt.innerHTML=pills.map((p,i)=>`<button class="ptab" role="tab" data-i="${i}">${p.n}</button>`).join('');
+let cur=0;
+const showP=i=>{cur=i;[...pt.children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});pd.textContent=pills[i].d;
+ ideas.innerHTML=pills[i].i.map(([k,h,w],n)=>`<div class="idea"><div class="phone"><div class="scr"><span class="notch"></span>${svg(k)}<span class="tagn">idea ${n+1}</span><div class="hook">${h}</div>${icons}<div class="cap"><div class="u"><img src="img/logo.jpg" alt="">agueroaluminios</div>Guion con gancho, lo que contás vos y el cierre</div></div></div><p class="why">${w}</p></div>`).join('')};
+pt.addEventListener('click',e=>{const b=e.target.closest('.ptab');if(b){clearInterval(auto);showP(+b.dataset.i)}});
+showP(0);
+const auto=setInterval(()=>showP((cur+1)%pills.length),7000);
+
+/* accounts merge */
+const accs=document.getElementById('accs');
+const pos=[[8,10],[40,52],[70,6],[22,70],[78,60],[52,22]];
+accs.innerHTML=pos.map(([x,y],i)=>`<div class="acc ${i<2?'keep':''}" style="left:${x}%;top:${y}%">${i===0?'Empresa':i===1?'Germán':'?'}</div>`).join('');
+
+/* steps */
+const steps=[['Reunión estratégica','Antes de cada tanda de grabaciones: qué obras están en marcha, cuáles se terminan y qué mostrar.'],['Planificación','El calendario del mes según el avance real de las obras.'],['Guionización','Gancho, lo que contás vos y el cierre. Te lo mandamos antes.'],['Grabación presencial','En la obra o el taller, coordinada con los hitos para no perder el antes, el durante y el después.'],['Edición','Estética de empresa: subtítulos, música, ritmo e identidad visual.'],['Aprobación','Ningún reel se publica sin tu visto bueno.'],['Publicación y copy','Cada reel con su texto, pensado para quien decide una obra.'],['Medición','Números y consultas que llegaron, para mejorar el mes siguiente.']];
+document.getElementById('steps').innerHTML=steps.map(([h,p],i)=>`<div class="st gl rv" style="transition-delay:${i*.06}s"><div class="n">${String(i+1).padStart(2,'0')}</div><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+/* plans */
+const rows=[['Reels por mes','12','15','20'],['Reuniones estratégicas','1 por mes','2 por mes','1 por semana'],['Jornadas de grabación en obra o taller','2 por mes','3 por mes','4 por mes'],['Planificación y guiones','✓','✓','✓'],['Rondas de ajustes por reel','1','2','3'],['Unificación de cuentas e imagen de perfil','✓','✓','✓'],['Seguimiento de obras (antes, durante y después)','1 obra por mes','2 obras por mes','3 obras por mes'],['Historias de apoyo','','8 por mes','16 por mes'],['Fotos profesionales de obras terminadas','','10 por mes','20 por mes'],['Contenido en colaboración con Gachi Desarrolla','','1 por mes','2 por mes'],['Reporte de resultados','Mensual','Mensual, con reunión','Mensual, con reunión'],['Asesoría 1 a 1','','','1 sesión por mes'],['Video institucional de la empresa','','','1 por trimestre'],['Portfolio de obras para presentar a clientes','','','Actualizado cada mes'],['Prioridad de agenda y respuesta en el día','','','✓']];
+const pls=[['Esencial','$2.000.000'],['Crecimiento','$2.500.000'],['Autoridad','$3.000.000']];
+document.getElementById('plansg').innerHTML=pls.map(([n,p],k)=>`<div class="pl rv d${k+1} ${k===1?'rec':''}">${k===1?'<span class="rib">Recomendado</span>':''}<h3>${n}</h3><div class="price">${p}</div><div class="per">por mes</div><ul>${rows.map(r=>{const v=r[k+1];return v?`<li>${v==='✓'?r[0]:`<span><b>${v}</b> · ${r[0].toLowerCase()}</span>`}</li>`:`<li class="off">${r[0]}</li>`}).join('')}</ul></div>`).join('');
+
+/* reveal */
+const count=el=>{const to=+el.dataset.count,s=performance.now();const tk=n=>{const k=Math.min(1,(n-s)/1300);el.textContent=Math.round(to*(1-(1-k)**3));if(k<1)requestAnimationFrame(tk)};requestAnimationFrame(tk)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');el.querySelectorAll('[data-count]').forEach(count);if(el.querySelector('#cmp'))requestAnimationFrame(demo);if(el.id==='house')setTimeout(()=>accs.classList.add('merge'),900);io.unobserve(el)}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const sts=[...document.querySelectorAll('.st')];let li=0,lit=0;
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!lit){lit=1;setInterval(()=>{sts.forEach((s,i)=>s.classList.toggle('lit',i===li));li=(li+1)%sts.length},900)}},{threshold:.3}).observe(document.getElementById('how'));
+
+/* nav */
+const secs=[...document.querySelectorAll('section')],dots=document.getElementById('dots');
+dots.innerHTML=secs.map((s,i)=>`<button aria-label="${s.dataset.name}" title="${s.dataset.name}" data-i="${i}"></button>`).join('');
+const go=i=>secs[Math.max(0,Math.min(secs.length-1,i))].scrollIntoView({behavior:'smooth'});
+const idx=()=>{let b=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)b=i});return b};
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+document.getElementById('prev').onclick=()=>go(idx()-1);
+document.getElementById('next').onclick=()=>go(idx()+1);
+document.getElementById('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(['ArrowDown','PageDown',' ','ArrowRight'].includes(e.key)&&!e.target.closest('button,a')){e.preventDefault();go(idx()+1)}if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();go(idx()-1)}});
+const onS=()=>{const i=idx();[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));const h=document.documentElement;document.getElementById('bar').style.width=(h.scrollTop/(h.scrollHeight-innerHeight)*100)+'%'};
+addEventListener('scroll',onS,{passive:true});onS();
+
+/* glass shards */
+document.getElementById('party').addEventListener('click',e=>{
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ for(let k=0;k<34;k++){const d=document.createElement('div');d.className='shard';document.body.appendChild(d);const x=e.clientX,y=e.clientY,a=Math.random()*Math.PI*2,v=180+Math.random()*420;
+  d.animate([{transform:`translate(${x}px,${y}px) rotate(0) scale(.3)`,opacity:1},{transform:`translate(${x+Math.cos(a)*v}px,${y+Math.sin(a)*v-150}px) rotate(${Math.random()*720-360}deg) scale(1)`,opacity:1,offset:.6},{transform:`translate(${x+Math.cos(a)*v*1.2}px,${innerHeight+80}px) rotate(${Math.random()*900}deg)`,opacity:.7}],{duration:2200+Math.random()*900,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>d.remove()}
+});
+}
+</script>
+</body>
+</html>
